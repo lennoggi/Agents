@@ -1,0 +1,329 @@
+.. _megaride_card:
+
+Megaride
+========
+
+.. .. figure:: ../img/warning3.png
+..    :align: center
+..    :class: no-scaled-link
+..    :height: 150px
+.. 
+.. .. figure:: ../img/spacer.png
+..    :align: center
+..    :class: no-scaled-link
+..    :height: 20px
+
+Megaride is a new Tier-1 supercomputing platform hosted by **CINECA** at its data center in Naples (Italy), funded by the Italian Ministry of University and Research (MUR) and the National Cybersecurity Agency (ACN).
+
+The platform has been designed to support cybersecurity-related research and innovation activities while also providing resources for a broad spectrum of HPC and AI workloads, including large-scale simulations, machine learning, data analytics and scientific computing.
+
+Megaride is a modular platform composed of two complementary environments:
+
+* an **HPC/AI infrastructure**, dedicated to high-performance computing, artificial intelligence and accelerated workloads;
+* a **Cloud infrastructure**, dedicated to virtualized and service-oriented workloads.
+
+This page describes the **HPC/AI environment** only, containing information that deviates from the general behavior described in the HPC Clusters sections.
+
+For information about the cloud component of the platform, please refer to the :ref:`Megaride Cloud documentation <cloud/systems/megaride:megaride>`.
+
+
+.. warning::
+
+   **The cluster is currently in pre-production phase.** Hardware configuration, software stack, available partitions, access procedures and operational policies may change before production release. Users are strongly encouraged to regularly check for updates and to report any issue to the User Support team.
+
+Access to the System
+--------------------
+
+The system is accessible via ``ssh`` (Secure Shell) protocol.
+
+Currently, access is available through the CINECA VPN and requires a valid 2FA certificate. For further information about two-factor authentication, please refer to :ref:`general/access:Access to the Systems`.
+
+The currently available login nodes are reachable through the following DNS names:
+
+* ``login01-iad.hpcna.cineca.it``
+* ``login02-iad.hpcna.cineca.it``
+* ``login03-iad.hpcna.cineca.it``
+* ``login04-iad.hpcna.cineca.it``
+* ``login05-iad.hpcna.cineca.it``
+* ``login06-iad.hpcna.cineca.it``
+* ``login07-iad.hpcna.cineca.it``
+* ``login08-iad.hpcna.cineca.it``
+
+Example:
+
+.. code-block:: bash
+
+   ssh <username>@login01-iad.hpcna.cineca.it
+
+.. note::
+
+   The following DNS names and aliases have already been defined and will progressively become the official access points to the system. The primary service hostname will be:
+
+   ``login.megaride.cineca.it``
+
+   which will automatically redirect users to one of the available login nodes.
+
+   Direct access to specific login nodes will be available through:
+
+   * ``login01-ext.megaride.cineca.it``
+   * ``login02-ext.megaride.cineca.it``
+   * ``login03-ext.megaride.cineca.it``
+   * ``login04-ext.megaride.cineca.it``
+   * ``login05-ext.megaride.cineca.it``
+   * ``login06-ext.megaride.cineca.it``
+   * ``login07-ext.megaride.cineca.it``
+   * ``login08-ext.megaride.cineca.it``
+
+   These DNS names are not yet active and may become available during the pre-production phase as the system commissioning activities progress.
+
+Login Nodes
+^^^^^^^^^^^
+
+The login infrastructure includes both CPU-oriented and GPU-enabled login nodes.
+
+* ``login03``, ``login04``, ``login07`` and ``login08`` are equipped with NVIDIA L40S GPUs.
+
+* ``login01``, ``login02``, ``login05`` and ``login06`` are CPU-only login nodes.
+
+GPU-enabled login nodes provide a convenient environment for software development, compilation, debugging and preliminary GPU testing. Please note that the login nodes are based on Intel Xeon processors, whereas the Booster compute nodes are based on AMD EPYC processors.
+
+CPU-oriented login nodes use the same processor family adopted by the DCGP compute nodes and therefore provide an execution environment closely aligned with the CPU partition.
+
+.. note::
+
+   The following aliases:
+
+   * ``login-boost.megaride.cineca.it``
+   * ``login-dcgp.megaride.cineca.it``
+
+   have already been defined but are not currently active. They will become available once the corresponding network configuration and public access policies are finalized.
+
+System Architecture
+-------------------
+
+The Megaride HPC/AI environment is composed of two complementary compute modules designed to support both traditional HPC workloads and next-generation AI applications.
+
+* **Booster**, an accelerated module based on NVIDIA Blackwell GPUs, designed for Artificial Intelligence, Machine Learning and GPU-enabled HPC applications;
+
+* **DCGP** (Data-Centric General Purpose), a CPU-oriented module designed for traditional HPC workloads, numerical simulations and large-scale parallel applications.
+
+The compute infrastructure is integrated with a shared VAST Data storage platform and multiple high-performance network fabrics.
+
+In particular, Megaride combines a traditional HPC Ethernet fabric with an AI-oriented networking environment optimized for large-scale accelerated workloads and high-bandwidth GPU communications.
+
+Hardware Details
+^^^^^^^^^^^^^^^^
+
+.. tab-set::
+
+    .. tab-item:: Booster
+
+        .. list-table::
+            :widths: 30 50
+            :header-rows: 1
+
+            * - **Type**
+              - **Specification**
+            * - Model
+              - HPE Cray XD685
+            * - Nodes
+              - 24
+            * - Processors/node
+              - 2x AMD EPYC 9365
+            * - CPU cores/node
+              - 72 physical cores
+            * - Accelerators/node
+              - 8x NVIDIA Blackwell B200
+            * - RAM/node
+              - 2.3 TB DDR5
+            * - Internal Network
+              - NVIDIA Spectrum-X RoCE fabric (8 x 400 Gb/s rails)
+            * - Local Storage/node
+              - 8 Ã— 3.5 TB NVMe drives aggregated into a ~28 TB local scratch filesystem
+
+    .. tab-item:: DCGP
+
+        .. list-table::
+            :widths: 30 50
+            :header-rows: 1
+
+            * - **Type**
+              - **Specification**
+            * - Model
+              - HPE ProLiant DL360 Gen11
+            * - Nodes
+              - 100
+            * - Processors/node
+              - 2x Intel Xeon Platinum 8592V
+            * - CPU cores/node
+              - 128 physical cores
+            * - Accelerators/node
+              - None
+            * - RAM/node
+              - 512 GB DDR5
+            * - Internal Network
+              - NVIDIA ConnectX-6 Dx 100 GbE
+            * - Local Storage/node
+              - Diskless nodes
+
+Storage Infrastructure and File Systems
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+The Megaride HPC environment relies on a shared storage infrastructure based on **VAST Data** technology.
+
+.. list-table::
+   :widths: 25 75
+   :header-rows: 1
+
+   * - Component
+     - Specification
+
+   * - Storage Platform
+     - VAST Data
+
+   * - Architecture
+     - Shared all-flash distributed storage
+
+   * - Capacity
+     - Approximately 24 PB
+
+   * - Access Protocol
+     - High-performance NFS
+
+   * - Visibility
+     - Accessible from login and compute nodes
+
+   * - Compute Modules
+     - Shared between DCGP and Booster
+
+The storage organization conforms to the standard **CINECA** infrastructure. General information is available in the :ref:`hpc/hpc_data_storage:File Systems and Data Management` section.
+
+.. warning::
+
+   * **The backup service on the HOME filesystem is currently not active**, due to the ongoing installation of the new automatic backup system.
+
+   * **The automatic cleanup policy for the SCRATCH filesystem is not currently active.**
+
+   * **WORK area creation is not yet fully automated** and may require manual intervention by the system administrators during the
+     pre-production phase.
+
+Network Infrastructure
+^^^^^^^^^^^^^^^^^^^^^^
+
+Megaride adopts a multi-fabric networking architecture designed to separate compute, storage and management traffic while providing high-bandwidth and low-latency communication for HPC and AI workloads.
+
+The infrastructure combines:
+
+* a high-performance Ethernet fabric for the DCGP module;
+* an NVIDIA Spectrum-X fabric for the Booster module;
+* dedicated storage networks connected to the shared VAST Data platform;
+* dedicated management networks supporting cluster operations and monitoring.
+
+The main characteristics of the available network fabrics are summarized in the following table.
+
+.. list-table::
+   :widths: 18 18 28 22 18
+   :header-rows: 1
+
+   * - Fabric
+     - Vendor
+     - Technology
+     - Topology
+     - Expected Performance
+
+   * - DCGP Compute
+     - Juniper / NVIDIA
+     - 100 Gb Ethernet, NVIDIA ConnectX-6 Dx
+     - 2-layer non-blocking fat-tree
+     - 100 Gb/s per node, low latency
+
+   * - Booster Compute
+     - NVIDIA
+     - Spectrum-X and RoCE
+     - 2-layer non-blocking fat-tree
+     - 8x400 Gb/s per node (3.2 Tb/s aggregate), ultra-low latency
+
+   * - Storage
+     - VAST Data
+     - NFS over Ethernet
+     - Dedicated storage fabric
+     - Multi-100 Gb/s access
+
+   * - Management
+     - Juniper
+     - Ethernet
+     - Dedicated management network
+     - 25 Gb/s
+
+Job Managing and Slurm Partitions 
+---------------------------------
+
+In the following table you can find informations about the Slurm partitions for **Booster** and **DCGP** Megaride modules of the production environment. 
+
+.. tab-set::
+
+    .. tab-item:: Booster
+
+        +------------------+-------+-----------------------+-----------------------------------------+--------------+----------------------------+----------+------------------------------+
+        | **Partition**    | Nodes | **QoS**               | **TRES Limits per Job**                 | **Walltime** | **MaxTRES per User**       | Priority | **Notes**                    |
+        +==================+=======+=======================+=========================================+==============+============================+==========+==============================+
+        | boost_usr_prod   | 12    | normal                | Max = 1 full-node                       | 24:00:00     | 1 full-node                | 40       | Default                      |
+        +                  +       +-----------------------+-----------------------------------------+--------------+----------------------------+----------+------------------------------+
+        |                  |       | boost_qos_lprod       | Max = 1 full-node                       | 4-00:00:00   | 1 full-node                | 40       | Long jobs                    |
+        |                  |       |                       |                                         |              |                            |          |                              |
+        |                  |       |                       |                                         |              |                            |          | Max. 1 full-node per account |
+        +                  +       +-----------------------+-----------------------------------------+--------------+----------------------------+----------+------------------------------+
+        |                  |       | boost_qos_bprod       | Min = 1 full-node                       | 24:00:00     | 3 nodes                    | 60       | Multi-node jobs              |
+        |                  |       |                       |                                         |              |                            |          |                              |
+        |                  |       |                       | Max = 3 nodes                           |              |                            |          |                              |
+        +------------------+-------+-----------------------+-----------------------------------------+--------------+----------------------------+----------+------------------------------+
+        | boost_acn_prod   | 12    | normal                | Max = 1 full-node                       | 24:00:00     | 1 full-node                | 40       | Default                      |
+        +                  +       +-----------------------+-----------------------------------------+--------------+----------------------------+----------+------------------------------+
+        |                  |       | boost_qos_acn_lprod   | Max = 1 full-node                       | 4-00:00:00   | 1 full-node                | 40       | Long jobs                    |
+        |                  |       |                       |                                         |              |                            |          |                              |
+        |                  |       |                       |                                         |              |                            |          | Max. 1 full-node per account |
+        +                  +       +-----------------------+-----------------------------------------+--------------+----------------------------+----------+------------------------------+
+        |                  |       | boost_qos_acn_bprod   | Min = 1 full-node                       | 24:00:00     | 3 nodes                    | 60       | Multi-node jobs              |
+        |                  |       |                       |                                         |              |                            |          |                              |
+        |                  |       |                       | Max = 3 nodes                           |              |                            |          |                              |
+        +------------------+-------+-----------------------+-----------------------------------------+--------------+----------------------------+----------+------------------------------+
+
+
+    .. tab-item:: DCGP
+
+        +------------------+-------+----------------------+-----------------------------------------+--------------+----------------------------+----------+------------------------------+
+        | **Partition**    | Nodes | **QoS**              | **TRES Limits per Job**                 | **Walltime** | **MaxTRES per User**       | Priority | **Notes**                    |
+        +==================+=======+======================+=========================================+==============+============================+==========+==============================+
+        | dcgp_usr_prod    | 50    | normal               | Max = 2 full-nodes                      | 24:00:00     | 2 full nodes               | 40       | Default                      |
+        +                  +       +----------------------+-----------------------------------------+--------------+----------------------------+----------+------------------------------+
+        |                  |       | dcgp_qos_lprod       | Max = 2 full-nodes                      | 4-00:00:00   | 2 full nodes               | 40       | Long jobs                    |
+        |                  |       |                      |                                         |              |                            |          |                              |
+        |                  |       |                      |                                         |              |                            |          | Max. 1 full-node per account |
+        +                  +       +----------------------+-----------------------------------------+--------------+----------------------------+----------+------------------------------+
+        |                  |       | dcgp_qos_bprod       | Min = 4 full-nodes                      | 24:00:00     | 6 nodes                    | 60       | Large-runs                   |
+        |                  |       |                      |                                         |              |                            |          |                              |
+        |                  |       |                      | Max = 6 nodes                           |              |                            |          |                              |
+        +------------------+-------+----------------------+-----------------------------------------+--------------+----------------------------+----------+------------------------------+
+        | dcgp_acn_prod    | 50    | normal               | Max = 2 full-nodes                      | 24:00:00     | 2 full nodes               | 40       | Default                      |
+        +                  +       +----------------------+-----------------------------------------+--------------+----------------------------+----------+------------------------------+
+        |                  |       | dcgp_qos_acn_lprod   | Max = 2 full-nodes                      | 4-00:00:00   | 2 full nodes               | 40       | Long jobs                    |
+        |                  |       |                      |                                         |              |                            |          |                              |
+        |                  |       |                      |                                         |              |                            |          | Max. 1 full-node per account |
+        +                  +       +----------------------+-----------------------------------------+--------------+----------------------------+----------+------------------------------+
+        |                  |       | dcgp_qos_acn_bprod   | Min = 4 full-nodes                      | 24:00:00     | 6 nodes                    | 60       | Large-runs                   |
+        |                  |       |                      |                                         |              |                            |          |                              |
+        |                  |       |                      | Max = 6 nodes                           |              |                            |          |                              |
+        +------------------+-------+----------------------+-----------------------------------------+--------------+----------------------------+----------+------------------------------+
+
+.. seealso:: 
+  Further information about job submission are reported in the general section :ref:`hpc/hpc_scheduler:Scheduler and Job Submission`. 
+
+Known Issues
+------------
+
+This section collects currently known issues affecting Megaride HPC/AI.
+
+The list below is intended as a quick reference for users who may experience problems on the system. We strongly encourage all users to report any issues they encounter - whether listed here or not - to the user support team.
+
+.. note::
+  Currently no issues have been reported .

@@ -1,0 +1,626 @@
+.. _pitagora_card:
+
+Pitagora
+========
+
+.. .. figure:: ../img/warning3.png
+..    :align: center
+..    :class: no-scaled-link
+..    :height: 150px
+.. 
+.. .. figure:: ../img/spacer.png
+..    :align: center
+..    :class: no-scaled-link
+..    :height: 20px
+
+Pitagora is the new EUROfusion supercomputer hosted by **CINECA** and currently built in the CINECA's headquarter in Casalecchio di Reno, Bologna, Italy. The cluster is supplied by Lenovo corp. and is composed of two partitions: a general purpose partition cpu-based named **DCGP** and an accelerated partition based on NVIDIA H100 accelerators named **Booster**.
+
+The specific guide for the **Pitagora** cluster contains unique information that deviates from the general behavior described in the HPC Clusters sections.
+
+Access to the System
+--------------------
+
+The machine is reachable via ``ssh`` (secure Shell) protocol at hostname point: **login.pitagora.cineca.it**. 
+
+The connection is established, automatically, to one of the available login nodes. It is possible to connect to **Pitagora** using one the specific login hostname points:
+
+ * login01-ext.pitagora.cineca.it
+ * login02-ext.pitagora.cineca.it
+ * login03-ext.pitagora.cineca.it
+ * login04-ext.pitagora.cineca.it
+ * login05-ext.pitagora.cineca.it
+ * login06-ext.pitagora.cineca.it
+
+.. warning::
+
+    **The mandatory access to Pitagora is the two-factor authentication (2FA)**. Get more information at section :ref:`general/access:Access to the Systems`.
+
+.. note::
+    **Even-numbered login nodes** have the same architecture of **Booster** partition's compute nodes while **odd-numbered** have the same architecture of **DCGP** partition's compute nodes
+
+    * **login-boost.pitagora.cineca.it** will allow users to log on one of the **even-numbered login nodes** in a round robin fashion.
+    * **login-dcgp.pitagora.cineca.it** will allow users to log on one of the **odd-numbered login nodes** in a round robin fashion.
+
+System Architecture
+-------------------
+
+The system, supplied by Lenovo, is based on two new specifically-designed compute blades, which are available through two distinct Slurm partitions 
+on the Cluster:
+
+* **GPU** blade based on NVIDIA H100 accelerators - **Booster** partition.
+* **CPU**-only blade based on AMD Turin 128c processors - **Data Centric General Purpose (DCGP)** partition.
+
+The overall system architecture uses NVIDIA Mellanox InfiniBand High Data Rate (HDR) connectivity, with smart in-network computing acceleration engines that enable extremely low latency and high data throughput to provide the highest AI and HPC application performance and scalability. 
+
+
+Hardware Details
+^^^^^^^^^^^^^^^^
+.. tab-set::
+
+    .. tab-item:: Booster
+
+        .. list-table::
+            :widths: 30 50
+            :header-rows: 1
+
+            * - **Type**
+              - **Specific**
+            * - Models
+              - Lenovo SD650-N V3
+            * - Racks
+              - 7
+            * - Nodes
+              - 168
+            * - Processors/node
+              - 2x Intel Emerald Rapids Xeon Gold 6548Y+ 32c 2.5 GHz
+            * - CPU/node
+              - 64
+            * - Accelerators/node
+              - 4x NVIDIA H100 SXM 94GB HBM2e
+            * - Local Storage/node (tmfs)
+              - 
+            * - RAM/node
+              - 512 GiB DDR5 5600 Mhz
+            * - Rmax
+              - 27.27 PFlop/s (`top500 <https://www.top500.org/system/180348/>`_)
+            * - Internal Network
+              - Nvidia ConnectX-7 NDR200
+            * - Storage (raw capacity)
+              - 2 x 7.68 GiB SSDs (HW RAID 1)
+
+
+    .. tab-item:: DCGP
+
+        .. list-table::
+            :widths: 30 50
+            :header-rows: 1
+
+            * - **Type**
+              - **Specific**
+            * - Models
+              - Lenovo SD665 V3
+            * - Racks
+              - 14
+            * - Nodes
+              - 1008
+            * - Processors/node
+              - 2x AMD Turin EPYC 9745 128c 2.4 GHz - Zen5 microarch
+            * - CPU/node
+              - 256 
+            * - Accelerators/node
+              - (none)
+            * - Local Storage/node (tmfs)
+              -                
+            * - RAM/node
+              - 768 GiB DDR5 6400 Mhz
+            * - Rmax
+              - 17 Pflop/s (`top500 <https://www.top500.org/system/180348/>`_)
+            * - Internal Network
+              - Nvidia ConnectX-7 NDR SharedIO 200Gbit/s
+            * - Storage (raw capacity)
+              - Diskless nodes
+
+File Systems and Data Management 
+--------------------------------
+
+The storage organization conforms to **CINECA** infrastructure. General information are reported in :ref:`hpc/hpc_data_storage:File Systems and Data Management` section. In the following, only differences with respect to general behavior are listed and explained.
+
+.. warning::
+
+    **The backup service on the $HOME area is currently not active**, due to the ongoing installation of our new automatic backup system, which will be completed in the forthcoming weeks.
+
+Job Managing and Slurm Partitions 
+---------------------------------
+
+In the following table you can find informations about the Slurm partitions for **Booster** and **DCGP** partitions of the production environment. Please note that the Slurm email service is not active yet.  
+
+.. seealso:: 
+  Further information about job submission are reported in the general section :ref:`hpc/hpc_scheduler:Scheduler and Job Submission`. 
+
+
+.. tab-set::
+
+    .. tab-item:: Booster
+
+        +------------------+------------------------+---------------------------+--------------+----------------------------+--------------+-------------------------------------+
+        | **Partition**    | **QOS**                | **TRES Limits per job**   | **Walltime** | **MaxTRES per User**       | **Priority** | **Notes**                           |
+        +==================+========================+===========================+==============+============================+==============+=====================================+
+        | ptgr_all_serial  | normal                 | Max = 4 cores             | 04:00:00     | 4 cores                    | 40           | No GPUs, **Budget Free**            |
+        |                  |                        |                           |              |                            |              |                                     |
+        | (**default**)    |                        |                           |              |                            |              | Max 4 running jobs and              |
+        |                  |                        |                           |              |                            |              |                                     |
+        |                  |                        |                           |              |                            |              | 10 pending jobs per User            |
+        +------------------+------------------------+---------------------------+--------------+----------------------------+--------------+-------------------------------------+
+        | boost_fua_prod   | normal                 | Max = 16 nodes            | 24:00:00     | 32 nodes                   | 40           |                                     |
+        +                  +------------------------+---------------------------+--------------+----------------------------+--------------+-------------------------------------+
+        |                  | boost_qos_fuabprod     | Min = 17 full nodes       | 24:00:00     | 32 nodes                   | 60           | runs on 96 nodes (GrpTRES)          |
+        |                  |                        |                           |              |                            |              |                                     |
+        |                  |                        | Max = 32 nodes            |              |                            |              |                                     |
+        +------------------+------------------------+---------------------------+--------------+----------------------------+--------------+-------------------------------------+
+        | boost_fua_dbg    | normal                 | Max = 2 nodes             | 00:30:00     |                            | 40           | runs on 2 nodes (GrpTRES)           |
+        +------------------+------------------------+---------------------------+--------------+----------------------------+--------------+-------------------------------------+
+
+    .. tab-item:: DCGP
+
+        +------------------+------------------------+---------------------------+--------------+----------------------------+--------------+-------------------------------------+
+        | **Partition**    | **QOS**                | **TRES Limits per job**   | **Walltime** | **MaxTRES per User**       | **Priority** | **Notes**                           |
+        +==================+========================+===========================+==============+============================+==============+=====================================+
+        | ptgr_all_serial  | normal                 | Max = 4 cores             | 04:00:00     | 4 cores                    | 40           | No GPUs, **Budget Free**            |
+        |                  |                        |                           |              |                            |              |                                     |
+        | (**default**)    |                        |                           |              |                            |              | Max 4 running jobs and              |
+        |                  |                        |                           |              |                            |              |                                     |
+        |                  |                        |                           |              |                            |              | 10 pending jobs per User            |
+        +------------------+------------------------+---------------------------+--------------+----------------------------+--------------+-------------------------------------+
+        | dcgp_fua_prod    | normal                 | Max = 64 nodes            | 24:00:00     | 64 nodes                   | 40           |                                     |
+        +                  +------------------------+---------------------------+--------------+----------------------------+--------------+-------------------------------------+
+        |                  | dcgp_qos_fuabprod      | Min = 65 full nodes       | 24:00:00     | 128 nodes                  | 60           | runs on 640 nodes (GrpTRES)         |
+        |                  |                        |                           |              |                            |              |                                     |
+        |                  |                        | Max = 128 nodes           |              |                            |              |                                     |
+        +                  +------------------------+---------------------------+--------------+----------------------------+--------------+-------------------------------------+
+        |                  | dcgp_qos_fualprod      | Max = 3 nodes             | 4-00:00:00   | 3 nodes                    | 40           |                                     |
+        +------------------+------------------------+---------------------------+--------------+----------------------------+--------------+-------------------------------------+
+        | dcgp_fua_dbg     | normal                 | Max = 2 nodes             | 00:30:00     | 2 nodes                    | 40           | runs on 8 nodes (GrpTRES)           |
+        +------------------+------------------------+---------------------------+--------------+----------------------------+--------------+-------------------------------------+
+
+
+Processes/Threads Binding/Affinity
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+**Processes Binding**
+
+* By default, srun (Slurm launcher) performs an automatic binding. For multi-threaded application request the proper --cpus-per-task and bind the processes to cores (srun --cpu-bind=cores).
+* By default, OpenMPI libraries (mpirun launcher) bind processes to core. For multi-threaded applications this causes the cpu overallocation. Ensure that you are either not bound at all (by specifying --bind-to none) or bound to multiple cores using an appropriate binding level or specific number of processing elements per application process (--map-by socket:PE=$SLURM_CPUS_PER_NODE).
+* By default, IntelMPI libraries (mpirun launcher with hydra process manager) performs a correct binding. If you opt for IntelMPI mpirun as launcher, unset the I_MPI_PMI_LIBRARY (meant for using IntelMPI with srun) defined when loading the module to avoid the verbose warnings.      
+
+**Threads Affinity**
+
+All present compilers (gcc, nvhpc, aocc, intel) by default don't bind threads to cores. You can act on the threads affinity with the standard OMP_PLACES/OMP_PROC_BIND variables.
+
+MPI Advanced Configuration
+--------------------------
+
+Enable UCC for Collective Communications
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+UCC (`Unified Collective Communication <https://github.com/openucx/ucc>`_) is a library designed to efficiently handle collective communication operations (e.g., allreduce, broadcast) across multiple nodes and GPUs.
+
+Developed to support deep learning workloads (such as PyTorch-based recommender models) running on systems with multiple network paths ("multi-rail") and GPUs, it has also been designed and implemented for high-performance PGAS (Partitioned Global Address Space) applications and runtimes - HPC programs where memory is logically shared but physically distributed, making efficient communication critical.
+
+As stated by `NVIDIA <https://docs.nvidia.com/networking/display/hpcvx225/unified-collective-communication-(ucc)>`_, UCC serves as a drop-in replacement for HCOLL and is expected to gradually assume the role of the default collective library as it continues to implement the full range of HCOLL hierarchical algorithms. This means that applications or MPI stacks currently using HCOLL can switch to UCC without requiring major code changes. As UCC matures and reaches full feature parity, it is expected to become the default solution for collective communication.
+
+.. important::
+
+  In general, **we recommend enabling UCC for collective communications**, especially for GPU-based workloads, as it can provide significant performance improvements compared to the native OpenMPI collective component [`Venkata MG et al., IEEE 2024. <https://ieeexplore.ieee.org/abstract/document/11192370>`_].
+
+To enable UCC for collective communications, load one of the following OpenMPI modules (all built with UCC support, version 1.6.0):
+
+.. code-block:: bash
+
+  hpcx-mpi/2.25.1                       # OpenMPI 4.1.6 with UCC 1.6.0 and UCX 1.20, shipped with HPC-X 2.25.1 (compiled by NVIDIA with GCC 8.5.0)
+  openmpi/4.1.6--gcc--12.3.0-ucx1.20    # OpenMPI 4.1.6 with UCC 1.6.0 and UCX 1.20, compiled by Cineca with GCC 12.3.0
+  openmpi/5.0.9--gcc--12.3.0-ucx1.20    # OpenMPI 5.0.9 with UCC 1.6.0 and UCX 1.20, compiled by Cineca with GCC 12.3.0
+
+Then export the following environment variables to enable UCC as the collective communication library for MPI:
+
+.. code-block:: bash
+
+  export OMPI_MCA_coll_ucc_enable=1
+  export OMPI_MCA_coll_ucc_priority=100
+
+We recommend setting a high priority for UCC to ensure it is selected as the default collective component when available.
+
+.. warning::
+
+  Asymmetric source/destination memory types for sender and receivers, for example, when the sender uses host memory and the receiver uses device memory, are not yet supported in UCC. If your application relies on this feature, you may encounter errors similar to the following:
+
+  .. code-block:: bash
+    
+    ucc_schedule_pipelined.c:211  UCC  ERROR failed to initialize fragment for pipeline
+    allreduce_sra_knomial.c:234  TL_UCP ERROR failed to init pipelined schedule
+          allreduce.c:38   TL_UCP ERROR asymmetric src/dst memory types are not supported yet
+              mpool.c:55   UCX  WARN  object 0x3077c00 was not returned to mpool tl_ucp_req_mp
+
+  **IMPORTANT:** This is not a blocking issue, as OpenMPI will automatically fall back to the next available collective component (the native one in these modules). Therefore, please note that the error messages may be misleading: they indicate a failure in initializing the collective operation in UCC, but in practice this simply triggers a fallback to the native implementation. As a result, **comparing the performance of collective operations with and without UCC enabled may not show any difference** in such cases, since both configurations may end up using the native OpenMPI collective component.
+
+  However, it is relevant to note that **not enabling UCC may negatively impact the performance of all symmetric communications**.
+  
+  Known applications affected by this issue include:
+    - GENE
+  
+For more information about UCC, please refer to the `official wiki from OpenUCX <https://github.com/openucx/ucc/wiki>`_ and the `NVIDIA HPC-X documentation <https://docs.nvidia.com/networking/display/hpcvx225/unified-collective-communication-(ucc)>`_.
+
+Enable NVIDIA SHARP for Network Offloading of Collective Operations
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+NVIDIA SHARP (`Scalable Hierarchical Aggregation and Reduction Protocol <https://docs.nvidia.com/networking/display/sharpv3130>`_) improves the performance of MPI and machine learning collective operations by offloading them from CPUs and GPUs to the network, reducing redundant data transfers between endpoints.
+
+This approach decreases the amount of data traversing the network, leading to faster collective operations. Additionally, offloading these operations frees CPU and GPU resources for computation instead of communication overhead.
+
+.. important::
+
+  As a general rule of thumb, we suggest to enable SHARP for collective operations, especially for GPU-based workloads with a large number of processes, as it can provide significant performance improvements [`Ramesh B et al. , IEEE 2020. <https://par.nsf.gov/servlets/purl/10249393>`_]. However, the actual performance gain may vary depending on the application, data size, and communication patterns. Therefore, **we strongly recommend testing with and without SHARP enabled to determine the best configuration for your use case**.
+
+To enable SHARP for collective operations, load one of the following OpenMPI modules (all built with SHARP support):
+
+.. code-block:: bash
+
+  hpcx-mpi/2.25.1                       # OpenMPI 4.1.6 with UCC 1.6.0 and UCX 1.20, shipped with HPC-X 2.25.1 (compiled by NVIDIA with GCC 8.5.0)
+  openmpi/4.1.6--gcc--12.3.0-ucx1.20    # OpenMPI 4.1.6 with UCC 1.6.0 and UCX 1.20, compiled by Cineca with GCC 12.3.0
+  openmpi/5.0.9--gcc--12.3.0-ucx1.20    # OpenMPI 5.0.9 with UCC 1.6.0 and UCX 1.20, compiled by Cineca with GCC 12.3.0
+
+Then export the following environment variables to enable SHARP for collective communications:
+
+.. code-block:: bash
+
+  # Enable UCC (required)
+  export OMPI_MCA_coll_ucc_enable=1
+  export OMPI_MCA_coll_ucc_priority=100
+
+  # Enable SHARP (through UCC)
+  export OMPI_UCC_CL_BASIC_TLS=ucp,sharp
+  export SHARP_COLL_ENABLE_SAT=1
+
+*Note:* SHARP support is provided through UCC; therefore, enabling UCC is a prerequisite for using SHARP.
+
+For more information, refer to the `official NVIDIA documentation <https://docs.nvidia.com/networking/display/sharpv3130>`_.
+
+Known Issues
+------------
+
+This section collects currently known issues affecting PITAGORA.
+
+The list below is intended as a quick reference for users who may experience problems on the system. We strongly encourage all users to report any issues they encounter - whether listed here or not - to the user support team.
+
+.. card:: `MPI Applications Hang When Using TCP Transport <known-issues-tcp_>`_
+
+ +++++
+
+ **Status:** :bdg-danger:`Open` | :octicon:`calendar` **Last Update:** 2026-10-13 | :octicon:`cache` **Partition:** Booster, DCGP
+
+ .. dropdown:: :octicon:`info` **Description**
+
+    .. _known-issues-tcp:
+
+    **DESCRIPTION:**
+
+    Due to a change in the InfiniBand subnet manager configuration, introduced as a preparatory step for a service required by the EuroFusion community and scheduled to become available in the near future, TCP communication in MPI applications using the default configuration may hang (both Open MPI and Intel MPI are affected).
+
+    The issue is caused by MPI processes automatically selecting incorrect network interfaces for TCP communication, while traffic on these interfaces is blocked by firewall rules.
+    
+    **KNOWN AFFECTED APPLICATIONS:**
+
+    **All workloads that explicitly request TCP transport for MPI communication may be affected**. In general, the forcing of TCP transport is discouraged, and the default one selected by UCX should be used whenever possible, as it is typically more efficient and reliable.
+    However, some applications require TCP transport to function correctly on PITAGORA. At present, the only application known to be affected by this issue is **SOLEDGE3X**.
+
+    **WORKAROUNDS:**
+
+    The workaround is to **force MPI processes to use the correct network interface for TCP communication**.
+
+    The required configuration depends on both the partition and the MPI implementation being used.
+
+    .. dropdown:: **Booster**
+
+      **Open MPI modules:**
+
+      Exclude the `.8005` interface and `lo` from TCP communication:
+
+      .. code-block:: bash
+
+        export OMPI_MCA_oob_tcp_if_exclude="ibp63s0.8005,lo"
+        export OMPI_MCA_btl_tcp_if_exclude="ibp63s0.8005,lo"
+
+      **HPC-X MPI modules:**
+
+      Force UCX to use the correct network interface:
+
+      .. code-block:: bash
+
+        export UCX_NET_DEVICES="ibp63s0"
+
+    .. dropdown:: **DCGP**
+
+      **Open MPI modules:**
+
+      Exclude the `.8005` interface and `lo` from TCP communication:
+
+      .. code-block:: bash
+
+        export OMPI_MCA_oob_tcp_if_exclude="ibs2.8005,lo"
+        export OMPI_MCA_btl_tcp_if_exclude="ibs2.8005,lo"
+
+      **Intel MPI modules:**
+
+      Force Intel MPI to use the correct interface:
+
+      .. code-block:: bash
+
+        export FI_TCP_IFACE=ibs2
+
+.. card:: `Intel-Oneapi-MPI Provider/Fabric Compatibility on AMD Processors <known-issues-mpi_>`_
+  
+ +++++
+
+ **Status:** :bdg-danger:`Open` | :octicon:`calendar` **Last Update:** 2026-03-02 | :octicon:`cache` **Partition:** DCGP
+
+  .. dropdown:: :octicon:`info` **Description**
+
+    .. _known-issues-mpi:
+
+    **DESCRIPTION:**
+
+    The **Mellanox (MLX) provider for Intel-Oneapi-MPI does not work correctly with several EUROfusion applications and libraries on the AMD-based DCGP partition**, resulting in job crashes or significantly reduced performance. This is related to the possible choices of the UCX Transport Layer behind the communication, especially the non-accelerated TLS "rc" (Reliable Connection) that presents some bugs. 
+
+    **Known affected codes:**
+
+    * STARWALL      
+    * ASCOT5   
+    * PETSc-based software     
+    * GENE         
+    * EUTERPE          
+    * ONIX           
+    * JOREK         
+    * GENE-X         
+    * SOLEDGE3X  
+
+    **TEMPORARY SOLUTION:**
+
+    The **rc TLS has been automatically discarded for Intel-Oneapi-MPI** and a different TLS choice has been enforced. This is done automatically when loading the IntelMPI module by exporting the following environment variable:
+
+    .. code-block:: bash
+
+      export UCX_TLS=self,mm,dc_mlx5
+
+    This combination of transport layers has been selected as a result of many tests conducted by both Cineca and EUROfusion, and seems to be the most reliable for most of the applications that rely on Intel-Oneapi-MPI as their parallel environment of choice.
+
+    This can be confirmed by inspecting the Intel-Oneapi-MPI module. In the example below, unrelated lines have been omitted for clarity.
+
+    .. code-block:: bash
+
+      [<username>@<login_pitagora> ~]$ module show intel-oneapi-mpi/2021.12.1 
+      -------------------------------------------------------------------
+      /pitagora/prod/opt/modulefiles/base/libraries/intel-oneapi-mpi/2021.12.1:
+
+      module-whatis   {Intel MPI Library is a multifabric message-passing library that implements the open-source MPICH specification. Use the library to create, maintain, and test advanced, complex applications that perform better on high-performance computing (HPC) clusters based on Intel processors.}
+      conflict        intel-oneapi-mpi
+      [...]
+      setenv          UCX_TLS=self,mm,dc_mlx5
+      [...]
+      -------------------------------------------------------------------
+
+    .. important::
+
+      - **No action is required from the user to enable this configuration** as it is now the default for Intel-Oneapi-MPI modules.
+      - For some applications (e.g. ONIX), this configuration may be cause of slowdowns. In these cases, it is recommendable to test other provider and TLS choices: in the case of ONIX, switching the provider to Verbs may improve the performance (it is not the case for most other applications). **To use Verbs**:
+
+       .. code-block:: bash
+
+        export FI_PROVIDER=verbs
+
+      - It is also possible to **test the TCP provider** by setting:
+
+       .. code-block:: bash
+
+        export FI_PROVIDER=tcp
+
+      Using TCP is the most reliable option in terms of stability, however it has a **severe impact on performance**, because it gives up on the InfiniBand network and relies on Ethernet for all communications. It can be used as a last resort but it is not recommended.
+      
+      - To test different transport layers within the MLX provider, you can manually setup the UCX_TLS variable. Please look at the `official documentation from UCX <https://openucx.readthedocs.io/en/master/faq.html#selecting-networks-and-transport>`_ for additional informations and instructions.
+      
+      - If switching providers manually, ensure that you export the variables **after** loading the Intel-Oneapi-MPI module.
+
+.. card:: `Profiling and debugging limitations under ptrace_scope=2 <known-issues-ptrace_>`_
+  
+ +++++
+
+ **Status:** :bdg-success:`Resolved` | :octicon:`calendar` **Last Update:** 2026-06-23 | :octicon:`cache` **Partitions:** ALL
+
+  .. dropdown:: :octicon:`info` **Description**
+
+    .. _known-issues-ptrace:
+
+    **SUMMARY:**
+
+    Following the security vulnerability `CVE-2026-46333 <https://www.cve.org/CVERecord?id=CVE-2026-46333>`_ (released on May 15, 2026), which allows root privilege escalation by exploiting a flaw in the ptrace mechanism, a mitigation has been applied by tightening ptrace permissions. In particular, the kernel parameter ``ptrace_scope`` has been increased from 0 (no restrictions) to 2 (only processes with administrative privileges can use ptrace). 
+    
+    This change, while necessary for security reasons, significantly restricts the use of ``ptrace``. As a consequence, tools that rely on it, primarily profilers and debuggers, may fail to operate correctly.
+    
+    A typical error message (example with Intel VTune) is:
+
+    .. code-block:: bash
+
+      $ vtune -collect hotspots -result-dir ./vtune_report -- hostname
+      vtune: Error: Cannot start data collection because the scope of ptrace system call is limited.
+      To enable profiling, please set /proc/sys/kernel/yama/ptrace_scope to 0.
+
+    This is typically a blocking error.    
+
+    **KNOWN AFFECTED APPLICATIONS:**
+
+      * Intel VTune (partial workarounds available)
+      * Intel Advisor
+      * gdb
+      * strace
+      * TotalView
+
+    **APPLICATIONS NOT AFFECTED (based on current observations):**
+      
+      * NVIDIA Nsight Systems (nsys)
+
+	
+    **WORKAROUNDS:**
+    
+    The general approach, when supported by the application, is to use hardware-based sampling (via ``perf``) instead of software-based sampling (which relies on ``ptrace``). We therefore recommend checking whether the data collection method can be configured accordingly.
+
+    .. important::
+    
+      To use `perf`, you must run your jobs on full nodes (exclusive allocation) and request the `--gres=sysfs:1` resource when submitting or allocating a job. Below is an example for an interactive allocation:
+    
+      .. code-block:: bash
+    
+        $ salloc -p boost_fua_prod --exclusive --gres=sysfs:1
+    
+      This enables the sysfs Slurm plugin, which temporarily lowers the ``perf_event_paranoid`` value from 2 to 0 for the duration of the job. The original value is automatically restored once the job terminates.
+    
+      To check the current value of ``perf_event_paranoid``, you can run:
+    
+      .. code-block:: bash
+    
+        $ cat /proc/sys/kernel/perf_event_paranoid
+
+    Below is a list of currently available workarounds (at present, only for VTune):
+
+    .. dropdown:: **Intel VTune**
+
+      The occurrence of the error depends on the type of analysis requested:
+
+      .. code-block:: bash
+
+        vtune -collect <analysis_type>
+
+      To verify whether a given analysis supports hardware sampling, run:
+
+      .. code-block:: bash
+
+        vtune -help collect <analysis_type>
+
+      **Analysis types NOT affected:**
+
+        * ``performance-snapshot``: Get a quick snapshot of your application performance and identify next steps for deeper analysis.
+        * ``uarch-exploration``: Analyze CPU microarchitecture bottlenecks affecting the performance of your application.
+        * ``hpc-performance``: Analyze performance aspects of compute-intensive applications, including CPU and GPU utilization. Get information on OpenMP efficiency, memory access, and vectorization.
+        * ``io``: Analyze utilization of IO subsystems, CPU, and processor buses.
+        * ``system-overview``: Analyze general behavior of Linux or Android target system and correlate  power and performance metrics with IRQ handling.
+
+      **Analysis types affected:**
+
+        * ``hotspots``: Identify the most time consuming functions and lines of source code.
+        * ``memory-consumption``: Analyze memory consumption by your application, its distinct memory objects and their allocation stacks.
+        * ``threading``: Discover how well your application is using parallelism to take advantage of all available CPU cores.
+
+      **TESTED MITIGATIONS (WORKING):**
+
+      **hotspots**
+
+      .. code-block:: bash
+
+        vtune -collect hotspots -r vtune_hotspots -knob sampling-mode=hw
+
+      **threading**
+
+      .. code-block:: bash
+
+        vtune -collect threading -r vtune_threading -knob sampling-and-waits=hw
+      
+      .. warning::
+        The ``memory-consumption`` analysis does not support hardware sampling and is therefore not usable under ``ptrace_scope=2``.
+
+    **RESOLUTION:**
+
+    During the maintenance carried out on 2026/06/23, the OS images of all nodes (both compute and login) were updated. These updates include a patch addressing the ``ptrace`` vulnerability that allowed privilege escalation. As a result, the mitigation previously applied, namely increasing ``ptrace_scope`` from 0 to 2, is no longer necessary and the parameter has been restored to its original value.
+
+    **CURRENT STATE:**
+
+    Since the value of ``ptrace_scope`` has been restored to ``0`` (no restrictions), the limitations on profilers and debuggers introduced by the initial mitigation have now been removed.
+
+.. card:: `Internode GPUDirect Communication: UCX GPUDirect RDMA Error <known-issues-rdma_>`_
+  
+ +++++
+
+ **Status:** :bdg-success:`Resolved` | :octicon:`calendar` **First Reported:** 2025â€‘07â€‘31 | :octicon:`calendar` **Last Update:** 2026-04-15 | :octicon:`cache` **Partition:** Booster
+
+  .. dropdown:: :octicon:`info` **Description**
+
+    .. _known-issues-rdma:
+
+    **SUMMARY:**
+
+    An issue affecting internode GPU communication via **UCX GPUDirect RDMA** was observed on the Booster partition. The problem caused MPI communication failures and application hangs (notably in NCCLâ€‘based workloads). The issue has been fully resolved following a coordinated firmware upgrade of compute nodes and NICs.
+    
+    **IMPACT:**
+
+    - MPI applications could fail with IB local protection errors
+    - NCCLâ€‘based applications (e.g. PyTorch) could hang during execution
+    - GPUDirect RDMA functionality was temporarily disabled as a mitigation
+
+    **CAUSE:**
+
+    The root cause was an incompatibility between:
+    - UCX GPUDirect RDMA
+    - Intel UPI (intersocket interconnect)
+    - Existing node and NIC firmware versions
+
+    This issue is consistent with the behavior described in `NVIDIA issue 2235234 <https://docs.nvidia.com/networking/display/hpcxv216/known+issues>`_.
+
+    **MITIGATION (TEMPORARY):**
+
+    As an immediate workaround, GPUDirect RDMA was disabled via the following environment variable, which was automatically set in all OpenMPI modules:
+
+      .. code-block:: bash
+
+        export UCX_IB_GPU_DIRECT_RDMA=no  # for MPI
+        export NCCL_NET_GDR_LEVEL=LOC     # for NCCL
+
+    This ensured overall system stability and removed blocking issues, including IB local protection errors.
+
+    **RESOLUTION:**
+
+    The issue was resolved by upgrading compute node, and NICs firmware. After the upgrade, GPUDirect RDMA operates correctly, and both MPI and NCCL workloads no longer exhibit failures or hangs. The temporary mitigation has been removed
+
+    **CURRENT STATE:**
+    
+    - GPUDirect RDMA is enabled by default
+    - No special environment variables are required
+    - Validation tests (OSU, STARWALL, GENE, etc.) confirmed correct behavior and stable performance
+
+..    **NOTES:**  
+..    - The **VERBS provider** uses the same fabric as MLX and is fully capable of utilizing the **InfiniBand (IB) network**. Switching from MLX to VERBS simply means that IntelMPI will use the API provided by the VERBS library instead of the one from the MLX library, while the underlying communication fabric  (i.e. the low-level communication layer that enables data transfer between processes across nodes) remains the same - namely, **OFI (OpenFabrics Interfaces)**.  
+..    - The **TCP provider** does not support the InfiniBand network; it relies exclusively on the **Ethernet network**.
+
+.. Preloaded Modules Prevent Job Submission
+.. ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.. 
+.. **Status:** Open
+.. 
+.. **Last Update:** 2025-07-29
+.. 
+.. **Impacted partitions:** All
+.. 
+.. DESCRIPTION:
+.. ++++++++++++
+.. 
+.. Submitting jobs with modules preloaded in the shell environment can cause the following error:
+.. 
+.. .. code-block:: bash
+.. 
+..     sbatch: error: Batch job submission failed: Unexpected message received 
+.. 
+.. TEMPORARY SOLUTION:
+.. +++++++++++++++++++
+.. 
+.. Before submitting your job, run:
+.. 
+.. .. code-block:: bash
+.. 
+..     module purge
+.. 
+.. Then load all necessary modules **inside your job script**.

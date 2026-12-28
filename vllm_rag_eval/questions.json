@@ -1,0 +1,142 @@
+[
+  {
+    "id": "q001",
+    "question": "What is the hostname to log in to Leonardo?",
+    "type": "single",
+    "gold": [{
+      "file": "corpus/corpus9.txt",
+      "quote": "The machine is reachable via ``ssh`` (secure Shell) protocol at hostname point: **login.leonardo.cineca.it**."
+    }],
+    "key_facts": ["login.leonardo.cineca.it"],
+    "reference_answer": "The hostname to log in to Leonardo is login.leonardo.cineca.it"
+  },
+  {
+    "id": "q002",
+    "question": "Where is the Megaride supercomputer physically located?",
+    "type": "single",
+    "gold": [{
+      "file": "corpus/corpus12.txt",
+      "quote": "hosted by **CINECA** at its data center in Naples (Italy)"
+    }],
+    "key_facts": ["Naples"],
+    "reference_answer": "Megaride is located at the CINECA data center in Naples, Italy."
+  },
+  {
+    "id": "q003",
+    "question": "What are the specific external login node hostnames for Galileo100?",
+    "type": "single",
+    "gold": [{
+      "file": "corpus/corpus10.txt",
+      "quote": "* login01-ext.g100.cineca.it\n* login02-ext.g100.cineca.it\n* login03-ext.g100.cineca.it"
+    }],
+    "key_facts": ["login01-ext.g100.cineca.it", "login02-ext.g100.cineca.it", "login03-ext.g100.cineca.it"],
+    "reference_answer": "The specific external login hostnames are login01-ext.g100.cineca.it, login02-ext.g100.cineca.it, and login03-ext.g100.cineca.it"
+  },
+  {
+    "id": "q004",
+    "question": "Who was the Pitagora supercomputer supplied by?",
+    "type": "single",
+    "gold": [
+      {
+        "file": "corpus/corpus11.txt",
+        "quote": "The cluster is supplied by Lenovo corp."
+      }
+    ],
+    "key_facts": ["Lenovo"],
+    "reference_answer": "Pitagora was supplied by Lenovo corp."
+  },
+  {
+    "id": "q005",
+    "question": "What do I need the Smallstep client for at CINECA?",
+    "type": "redundant",
+    "gold": [
+      {
+        "file": "corpus/corpus1.txt",
+        "quote": "The smallstep client is needed to get the temporary 2FA certificate to access the cluster"
+      },
+      {
+        "file": "corpus/corpus4.txt",
+        "quote": "Before connecting to the cluster, users must request an **SSH certificate** from our Identity Provider (IP) via the *smallstep* client."
+      },
+      {
+        "file": "corpus/corpus4.txt",
+        "quote": "Users typically generate certificates via an Identity Provider or a local client, like *Smallstep*, for secure session authentication."
+      },
+      {
+        "file": "corpus/corpus4.txt",
+        "quote": "After **12 hours**, a new certificate must be generated using the smallstep client"
+      }
+    ],
+    "key_facts": ["certificate|SSH certificate", "2FA"],
+    "reference_answer": "The Smallstep client is needed to get the temporary 2FA certificate to access CINECA clusters via SSH."
+  },
+  {
+    "id": "q006",
+    "question": "What's the difference between HPC credentials and UserDB credentials?",
+    "type": "single",
+    "gold": [{
+      "file": "corpus/corpus3.txt",
+      "quote": "**HPC credentials** are different from the **UserDB credentials**. The former are needed to access CINECA HPC and Cloud infrastructures, while the latter are only to be used inside the UserDB portal."
+    }],
+    "key_facts": ["UserDB portal", "cloud"],
+    "reference_answer": "At CINECA, the HPC credentials are needed to access HPC and Cloud infrastructures, while the UserDB credentials are needed to access the UserDB portal."
+  },
+  {
+    "id": "q007",
+    "question": "What scheduler do CINECA clusters use?",
+    "type": "redundant",
+    "gold": [
+      {
+        "file": "corpus/corpus7.txt",
+        "quote": "**CINECA** uses Slurm (Simple Linux Utility for Resource Management) manager and batch system."
+      },
+      {
+        "file": "corpus/corpus1.txt",
+        "quote": "Execute your simulation on compute nodes of our HPC cluster by submitting a job script to our SLURM scheduler."
+      },
+      {
+        "file": "corpus/corpus8.txt",
+        "quote": "Now you can submit the above script to the SLURM scheduler."
+      }
+    ],
+    "key_facts": ["SLURM"],
+    "reference_answer": "All CINECA clusters use SLURM as their job scheduler."
+  },
+  {
+    "id": "q008",
+    "question": "How can I check the current status of my projects and allocations on CINECA HPC systems?",
+    "type": "redundant",
+    "gold": [
+      {
+        "file": "corpus/corpus1.txt",
+        "quote": "Verify the status of your Project account budgets and their name with saldo command."
+      },
+      {
+        "file": "corpus/corpus3.txt",
+        "quote": "Please check with the command ``saldo`` the correct name of your budget on the specific cluster."
+      },
+      {
+        "file": "corpus/corpus5.txt",
+        "quote": "The ``saldo`` command allows you to quickly retrieve information about your Project Account, including the available budget, and details of the User Account."
+      }
+    ],
+    "key_facts": ["saldo"],
+    "reference_answer": "To check the current status of your projects and allocations on CINECA HPC systems, use the `saldo` command. It allows you to quickly retrieve information about your available budgets on the cluster in use as well as your User Account's details."
+  },
+  {
+    "id": "q009",
+    "question": "What is the exact physical rack temperature and liquid-cooling coolant flow rate maintained inside Leonardo's DAMA-Technopole hall?",
+    "type": "unanswerable",
+    "gold": [],
+    "key_facts": [],
+    "reference_answer": "The provided documentation does not state the physical rack temperature or liquid-cooling coolant flow rate for Leonardo."
+  },
+  {
+    "id": "q010",
+    "question": "What is the maximum number of consecutive failed SSH login attempts allowed before an IP address is permanently banned on login.leonardo.cineca.it?",
+    "type": "unanswerable",
+    "gold": [],
+    "key_facts": [],
+    "reference_answer": "The provided documentation does not specify a threshold of failed SSH login attempts or an IP banning policy."
+  }
+]

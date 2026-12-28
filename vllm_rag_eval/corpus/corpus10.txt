@@ -1,0 +1,450 @@
+.. _galileo_card:
+
+Galileo100
+==========
+
+Galileo100 is a new infrastructure co-funded by the European ICEI (Interactive Computing e-Infrastructure) project and engineered by DELL. It is the national Tier-1 system for scientific research and is available to the Italian public and industrial researchers since September 2021. It also features 77 cloud computing servers and was expanded in November 2022 with 82 additional nodes. **Galileo100** is used for high-end technical and industrial HPC projects, as well as meteorology and environmental studies.
+
+The specific guide for the **Galileo100** cluster contains unique information that deviates from the general behavior described in the HPC Clusters sections.
+
+Access to the System
+--------------------
+
+The machine is reachable via ``ssh`` (secure Shell) protocol at hostname point: **login.g100.cineca.it**.
+
+The connection is established, automatically, to one of the available login nodes. It is possible to connect to **Galileo100** using one the specific login hostname points:
+
+* login01-ext.g100.cineca.it
+* login02-ext.g100.cineca.it
+* login03-ext.g100.cineca.it
+
+.. warning::
+    
+    **The mandatory access to Galileo100 is the two-factor authetication (2FA)**. Get more information at section :ref:`general/access:Access to the Systems`.
+
+
+System Architecture
+-------------------
+
+Hardware Details
+^^^^^^^^^^^^^^^^
+.. list-table:: 
+    :widths: 30 50
+    :header-rows: 1
+
+    * - **Type**
+      - **Specific**
+    * - Models
+      - Dual-soket Dell PowerEdge
+    * - Nodes
+      - 630
+    * - Processors/node
+      - 2xCPU x86 Intel Xeon Platinum 8276/L 2.4GHz
+    * - CPU/node
+      - 48 
+    * - Accelerators/node
+      - 2xGPU Nvidia V100 PCIe3 with 32 GB Ram on 36 Viz Nodes
+    * - RAM/node
+      - 384 GiB (+ 3.0 TiB Optane on 180 fat nodes)
+    * - Peak Performance
+      - 2 PFlop/s (3.53 TFlop/s in single node)
+    * - Internal Network
+      - Mellanox Infiniband 100GbE
+
+
+File Systems and Data Management
+--------------------------------
+
+The storage organization conforms to **CINECA** infrastructure. General information are reported in :ref:`hpc/hpc_data_storage:File Systems and Data Management` section. In the following, only differences with respect to general behavior are listed and explained.
+
+
+Job Managing and SLURM Partitions 
+---------------------------------
+
+.. list-table:: 
+  :widths: 10 10 20 10 10 10 10 20
+  :header-rows: 1
+  :class: tight-table
+
+  * - **Partition**
+    - **QOS**
+    - **#Cores per job**
+    - **Walltime**
+    - **Max jobs/resources per user**
+    - **Max memory per node (MB)**
+    - **Priority**
+    - **Notes**
+  * - g100_all_serial
+
+      (default)
+    - noQOS
+    - 4 cores
+    - 04:00:00
+    - 4 cores
+
+      120 submitted jobs
+    - 31,200
+    
+      (30 GB)
+    - 40
+    - on two login nodes
+
+      **budget free**
+  * - g100_all_serial
+
+      (default)
+    - qos_install
+    - 16 cores
+    - 04:00:00
+    - 16 cores
+
+      1 running job
+    - 100 GB
+    - 40
+    - request to superc@cineca.it
+  * - g100_usr_dbg
+    - noQOS
+    - 2 nodes
+    - 01:00:00
+    -
+    - 375,300
+
+      (366 GB)
+    - 40
+    -
+  * - g100_usr_dbg
+    - qos_ind
+    - Depending on the specific agreement
+    - Depending on the specific agreement
+    -
+    - 375,300
+
+      (366 GB)
+    - 90
+    - Partition dedicated to specific kinds of users.
+  * - g100_usr_prod
+  
+      *g100_usr_smem*
+    
+      **g100_usr_pmem**
+    - noQOS
+    - min = 1
+    
+      max =  32 nodes
+    - 24:00:00
+    - 100 running jobs
+    
+      120 submitted jobs
+    - 375,300
+    
+      (366 GB)
+    - 40
+    - runs on thin and persistent memory nodes
+  
+      *runs only on thin nodes*
+    
+      **runs only on persistent memory nodes**
+  * - g100_usr_prod
+  
+      *g100_usr_smem*
+    
+      **g100_usr_pmem**
+    - g100_qos_bprod
+    - min = 1537 (33 nodes)
+    
+      max =  3072 (64 nodes)
+    - 24:00:00
+    - 100 running jobs
+    
+      120 submitted jobs
+    - 375,300
+    
+      (366 GB)
+    - 60
+    - runs on thin and persistent memory nodes
+  
+      *runs only on thin nodes*
+    
+      **runs only on persistent memory nodes**
+  * - g100_usr_prod
+  
+      *g100_usr_smem*
+    
+      **g100_usr_pmem**
+    - g100_qos_lprod
+    - min = 1
+    
+      max =  2 nodes
+    - 4-00:00:00
+    - 2 nodes
+    
+      100 running jobs
+    
+      120 submitted jobs
+    - 375,300
+    
+      (366 GB)
+    - 40
+    - runs on thin and persistent memory nodes
+  
+      *runs only on thin nodes*
+    
+      **runs only on persistent memory nodes**
+  * - g100_usr_prod
+  
+      *g100_usr_smem*
+    
+      **g100_usr_pmem**
+    - qos_special
+    - > 32 nodes
+    - > 24:00:00
+    -
+    - 375,300
+    
+      (366 GB)
+    - 40
+    - request to superc@cineca.it
+  * - g100_usr_bmem
+    - noQOS
+    - 25 nodes
+    - 24:00:00
+    - 100 running jobs
+    
+      120 submitted jobs
+    - 3,036,000
+    
+      (3 TB)
+    - 40
+    - runs on fat nodes
+  * - g100_usr_interactive
+    - noQOS
+    - max = 0.5 node
+    - 8:00:00
+    - 100 running jobs
+    
+      120 submitted jobs
+    - 375,300
+    
+      (366 GB)
+    - 40
+    - on nodes with GPUs
+
+      --gres=gpu:N (N=1)
+  * - g100_meteo_prod
+    - qos_meteo
+    - 
+    - 24:00:00
+    - 
+    - 375,300
+    
+      (366 GB)
+    - 40
+    - Partition reserved to meteo services, **NOT opened to production.**
+    
+      Runs on thin nodes
+
+
+
+Dedicated Services 
+------------------
+
+Interactive Computing
+^^^^^^^^^^^^^^^^^^^^^
+
+Galileo 100 resources are also accessible via web browser on a Jupyter-based interface at the following link: https://jupyter.g100.cineca.it/
+
+Further details are reported at the following :ref:`services/interactive_computing:interactive Computing`. Please note that the service is considered in pre-production, thus the resources are not accounted from the budget and the service is provided with no warranty.
+
+Known Issues
+------------
+
+This section collects currently known issues affecting Galileo100.
+
+The list below is intended as a quick reference for users who may experience problems on the system. We strongly encourage all users to report any issues they encounter - whether listed here or not - to the user support team.
+
+.. card:: `Graphical application limitations following Xorg security mitigation <known-issues-xorg_>`_
+  
+ +++++
+
+ **Status:** :bdg-danger:`Open` | :octicon:`calendar` **Last Update:** 2026-06-23 | :octicon:`cache` **Partitions:** Interactive, Jupyter
+
+  .. dropdown:: :octicon:`info` **Description**
+
+    .. _known-issues-xorg:
+
+    **SUMMARY:**
+
+    Following the disclosure of a set of security vulnerabilities affecting Xorg (CVE-2026-50256 to CVE-2026-50264), a mitigation has been applied by disabling Xorg on all GPU nodes.
+
+    RCM sessions remain available; however, applications relying on Xorg for OpenGL rendering may not function correctly. For example, commands such as:
+
+    .. code-block:: bash
+
+      vglrun <openGL_application>
+
+    will not work, as they depend on a running Xorg server.
+    
+    .. warning::
+      
+      **The current mitigation is expected to remain in place for the foreseeable future**. Although Red Hat has already released a fix for the issue (`RHSA-2026:26709 <https://access.redhat.com/errata/RHSA-2026:26709>`_), the patch is not available for the operating system version currently deployed on the Galileo100 nodes. As a result, resolving the issue would require a full operating system upgrade. As this operation is complex and resource-intensive, we do not plan to upgrade the OS images to resolve this issue in the near future. We will keep users informed of any developments and communicate any changes to the mitigation strategy should they become available.
+
+    **KNOWN AFFECTED APPLICATIONS:**
+
+      * VMD
+      * ParaView
+
+    In general, any application relying on Xorg-based OpenGL rendering may be affected.
+
+    **WORKAROUNDS:**
+
+    The general approach is to use software rendering or alternative libraries that do not require Xorg. For example, Mesa3D provides a software implementation of OpenGL that can be used in place of hardware-accelerated rendering.
+
+    .. important::
+
+      If you have identified additional workarounds related to this topic, or if you believe there are other open issues that could benefit many users, please do not hesitate to contact our User Support Team at superc@cineca.it.
+
+    Below is a list of currently available workarounds.
+
+    .. dropdown:: **VMD**
+  
+      After starting an RCM session on a node, load the following modules:
+  
+      .. code-block:: bash
+  
+        module load mesa/23.0.3--gcc--12.2.0-5qx7xi5
+        module load gcc/12.2.0
+  
+      Then set:
+  
+      .. code-block:: bash
+  
+        export LP_NUM_THREADS=4
+  
+      Finally, load the VMD module and start the application as usual. This workaround relies on Mesa3D software rendering, thereby eliminating the dependency on an Xorg server while allowing VMD to run correctly.
+  
+      .. note::
+
+        This workaround can also be used to run VMD on nodes without GPUs, where Xorg is not available. However, **software rendering may result in reduced graphics performance compared to hardware-accelerated rendering**.
+  
+      *Workaround tested with VMD 1.9.4 (available through the module* ``vmd/1.9.4`` *in the* ``chem-phys`` *profile).*
+
+    .. dropdown:: **ParaView**
+
+      The only workaround currently known to work on Galileo100 is to use ``ssh`` X11 forwarding, connecting to Leonardo via ``ssh -X``, and then:
+
+      .. code-block:: bash
+
+        module load mesa/23.0.3--gcc--12.2.0-5qx7xi5
+        module load gcc/12.2.0
+
+      .. note::
+        Software rendering may result in **reduced graphics performance** compared to hardware-accelerated rendering.
+  
+      *Workaround tested with ParaView 5.9.1 (available through the* ``paraview/5.9.1--gcc--8.4.1-cuda-11.4.0-python-3.8.11-openmpi-4.1.1-al`` *module, which can be loaded after loading the* ``rcm`` *module) and ParaView 5.13.0.*
+    
+.. card:: `Profiling and debugging limitations under ptrace_scope=2 <known-issues-ptrace_>`_
+  
+ +++++
+
+ **Status:** :bdg-danger:`Open` | :octicon:`calendar` **Last Update:** 2026-06-18 | :octicon:`cache` **Partitions:** ALL
+
+  .. dropdown:: :octicon:`info` **Description**
+
+    .. _known-issues-ptrace:
+
+    **SUMMARY:**
+
+    Following the security vulnerability `CVE-2026-46333 <https://www.cve.org/CVERecord?id=CVE-2026-46333>`_ (released on May 15, 2026), which allows root privilege escalation by exploiting a flaw in the ptrace mechanism, a mitigation has been applied by tightening ptrace permissions. In particular, the kernel parameter ``ptrace_scope`` has been increased from 0 (no restrictions) to 2 (only processes with administrative privileges can use ptrace). 
+    
+    This change, while necessary for security reasons, significantly restricts the use of ``ptrace``. As a consequence, tools that rely on it, primarily profilers and debuggers, may fail to operate correctly.
+    
+    A typical error message (example with Intel VTune) is:
+
+    .. code-block:: bash
+
+      $ vtune -collect hotspots -result-dir ./vtune_report -- hostname
+      vtune: Error: Cannot start data collection because the scope of ptrace system call is limited.
+      To enable profiling, please set /proc/sys/kernel/yama/ptrace_scope to 0.
+
+    This is typically a blocking error.    
+
+    **KNOWN AFFECTED APPLICATIONS:**
+
+      * Intel VTune (partial workarounds available)
+      * Intel Advisor
+      * gdb
+      * strace
+      * TotalView
+
+    **APPLICATIONS NOT AFFECTED (based on current observations):**
+      
+      * NVIDIA Nsight Systems (nsys)
+
+  
+    **WORKAROUNDS:**
+    
+    The general approach, when supported by the application, is to use hardware-based sampling (via ``perf``) instead of software-based sampling (which relies on ``ptrace``). We therefore recommend checking whether the data collection method can be configured accordingly.
+
+    .. important::
+    
+      To use `perf`, you must run your jobs on full nodes (exclusive allocation) and request the `--gres=sysfs:1` resource when submitting or allocating a job. Below is an example for an interactive allocation:
+    
+      .. code-block:: bash
+    
+        $ salloc -p g100_usr_prod --exclusive --gres=sysfs:1
+    
+      This enables the sysfs Slurm plugin, which temporarily lowers the ``perf_event_paranoid`` value from 2 to 0 for the duration of the job. The original value is automatically restored once the job terminates.
+    
+      To check the current value of ``perf_event_paranoid``, you can run:
+    
+      .. code-block:: bash
+    
+        $ cat /proc/sys/kernel/perf_event_paranoid
+
+    Below is a list of currently available workarounds (at present, only for VTune):
+
+    .. dropdown:: **Intel VTune**
+
+      The occurrence of the error depends on the type of analysis requested:
+
+      .. code-block:: bash
+
+        vtune -collect <analysis_type>
+
+      To verify whether a given analysis supports hardware sampling, run:
+
+      .. code-block:: bash
+
+        vtune -help collect <analysis_type>
+
+      **Analysis types NOT affected:**
+
+        * ``performance-snapshot``: Get a quick snapshot of your application performance and identify next steps for deeper analysis.
+        * ``uarch-exploration``: Analyze CPU microarchitecture bottlenecks affecting the performance of your application.
+        * ``hpc-performance``: Analyze performance aspects of compute-intensive applications, including CPU and GPU utilization. Get information on OpenMP efficiency, memory access, and vectorization.
+        * ``io``: Analyze utilization of IO subsystems, CPU, and processor buses.
+        * ``system-overview``: Analyze general behavior of Linux or Android target system and correlate  power and performance metrics with IRQ handling.
+
+      **Analysis types affected:**
+
+        * ``hotspots``: Identify the most time consuming functions and lines of source code.
+        * ``memory-consumption``: Analyze memory consumption by your application, its distinct memory objects and their allocation stacks.
+        * ``threading``: Discover how well your application is using parallelism to take advantage of all available CPU cores.
+
+      **TESTED MITIGATIONS (WORKING):**
+
+      **hotspots**
+
+      .. code-block:: bash
+
+        vtune -collect hotspots -r vtune_hotspots -knob sampling-mode=hw
+
+      **threading**
+
+      .. code-block:: bash
+
+        vtune -collect threading -r vtune_threading -knob sampling-and-waits=hw
+      
+      .. warning::
+
+        The ``memory-consumption`` analysis does not support hardware sampling and is therefore not usable under ``ptrace_scope=2``.
