@@ -1,5 +1,5 @@
 # RAG corpus
-This directory contains the text corpus used by the RAG pipeline. In other words, when the information contained in this corpus are used by the LLM to improve its responses.
+This directory contains the text corpus used by the RAG pipeline.
 
 ## File list
 | File name      | Source |
