@@ -155,15 +155,17 @@ See the [official vLLM web page](https://docs.vllm.ai/en/latest/getting_started/
 
 
 ### 3. Evaluate the RAG chunk retrieval performance
-Once the vLLM model is up and running, you can execute
+Once the vLLM model is up and running, **in a separate shell** you can execute
 ```
+. vllm_rag_eval_venv/bin/activate
+python3 -m pip install sentence_transformers
 python3 rag_evaluation.py3
 ```
 This script retrieves the most relevant text chunks from the corpus, asks the vLLM model all of the questions listed in `questions.json`, and outputs the model's answers to `answers.json` and the RAG retrieval evaluation metrics to `evaluations.json`. In this example, the RAG corpus is a portion of the official CINECA HPC documentation, which is publicly available at [https://docs.hpc.cineca.it](https://docs.hpc.cineca.it) ; therefore, the all questions in `questions.json` are related to this topic.
 
 
 ### 4. Evaluate the LLM generation performance
-Once you ran the retrieval evaluation, you can execute
+Once you ran the retrieval evaluation, you can execute (make sure you `. vllm_rag_eval_venv/bin/activate` if you do this from another shell)
 ```
 python3 score_answers.py3
 ```
