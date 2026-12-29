@@ -1,5 +1,5 @@
 # Agents
-Tools to work with AI agents
+Tools to work with AI agents, and more
 
 ## Description
 - `agent_client_server`: split an agent's client from its server into separate Docker containers and connect to a remote LLM
